@@ -1,6 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
-import hero from '../assets/photos/hero/hero.jpg';
+import m1 from '../assets/photos/hero/member-1.jpg';
+import m2 from '../assets/photos/hero/member-2.jpg';
+import m3 from '../assets/photos/hero/member-3.jpg';
+import m4 from '../assets/photos/hero/member-4.jpg';
+import m5 from '../assets/photos/hero/member-5.jpg';
 import type { Strings } from '../lib/content';
 import MenuRow from './MenuRow.astro';
 
@@ -9,6 +13,15 @@ interface Props {
   hasVideos: boolean;
 }
 const { strings, hasVideos } = Astro.props;
+// One photo per member from the same night (built by scripts/make_hero_members.py), so all five are on the first screen.
+// `y` is the vertical focus point for the crop.
+const members = [
+  { src: m1, y: '30%' },
+  { src: m2, y: '18%' },
+  { src: m3, y: '20%' },
+  { src: m4, y: '20%' },
+  { src: m5, y: '24%' },
+];
 const rows = [
   { nr: 1, label: strings.nav.concerts, href: '#concerts' },
   { nr: 2, label: strings.nav.about, href: '#about' },
@@ -20,15 +33,22 @@ const rows = [
 <div class="hero">
   <h1 class="visually-hidden" lang="de">Mit Alles</h1>
   <div class="photo">
-    <Picture
-      src={hero}
-      alt={strings.hero.photo_alt}
-      formats={['avif', 'webp']}
-      widths={[480, 800, 1200, 1600]}
-      sizes="(min-width: 900px) 50vw, 100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="members" role="img" aria-label={strings.hero.photo_alt}>
+      {
+        members.map((m, i) => (
+          <Picture
+            src={m.src}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[320, 480, 800, 1200]}
+            sizes="(min-width: 900px) 13vw, 50vw"
+            loading="eager"
+            fetchpriority={i < 2 ? 'high' : 'auto'}
+            style={`--y: ${m.y}`}
+          />
+        ))
+      }
+    </div>
     <p class="sticker tag">{strings.hero.tag}</p>
   </div>
   <nav class="board menu-board" aria-label="Menü">
@@ -46,11 +66,28 @@ const rows = [
   .photo {
     position: relative;
   }
-  .photo :global(img) {
+  /* Phone: two on top, three below. Desktop: all five side by side. */
+  .members {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    aspect-ratio: 1 / 1;
+    background: var(--ink);
+  }
+  .members :global(picture) {
+    grid-column: span 2;
+    min-height: 0;
+  }
+  .members :global(picture:nth-child(-n + 2)) {
+    grid-column: span 3;
+  }
+  .members :global(img) {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
-    object-position: 50% 60%;
+    object-position: 50% var(--y);
   }
   .tag {
     position: absolute;
@@ -65,15 +102,20 @@ const rows = [
   @media (min-width: 900px) {
     .hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 3fr 2fr;
       min-height: min(calc(100vh - var(--bar-h)), 52rem);
       background: var(--ink);
       border-bottom: 3px solid var(--ink);
     }
-    .photo :global(picture),
-    .photo :global(img) {
+    .members {
       height: 100%;
       aspect-ratio: auto;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 1fr;
+    }
+    .members :global(picture),
+    .members :global(picture:nth-child(-n + 2)) {
+      grid-column: auto;
     }
     .tag {
       bottom: var(--gap);
