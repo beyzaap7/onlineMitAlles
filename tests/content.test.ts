@@ -104,7 +104,7 @@ describe('video validation', () => {
 describe('strings validation', () => {
   it('fails when a key is missing', () => {
     const dir = mkdtempSync(join(tmpdir(), 'strings-'));
-    const tr = readFileSync('content/site.tr.yaml', 'utf8').replace(/^meta:\n(  .*\n)+/m, '');
+    const tr = readFileSync('content/site.tr.yaml', 'utf8').replace(/\r\n/g, '\n').replace(/^meta:\n(  .*\n)+/m, '');
     writeFileSync(join(dir, 'site.tr.yaml'), tr, 'utf8');
     expect(() => loadStrings('tr', dir)).toThrow(/site\.tr\.yaml: meta/);
   });
