@@ -6,15 +6,16 @@ import MenuRow from './MenuRow.astro';
 
 interface Props {
   strings: Strings;
+  hasVideos: boolean;
 }
-const { strings } = Astro.props;
+const { strings, hasVideos } = Astro.props;
 const rows = [
   { nr: 1, label: strings.nav.concerts, href: '#concerts' },
   { nr: 2, label: strings.nav.about, href: '#about' },
   { nr: 3, label: strings.nav.photos, href: '#photos' },
   { nr: 4, label: strings.nav.videos, href: '#videos' },
   { nr: 5, label: strings.nav.booking, href: '#booking' },
-];
+].filter((r) => hasVideos || r.nr !== 4);
 ---
 
 <div class="hero">

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../lib/content';
 import { loadStrings } from '../lib/content';
-import { loadConcerts } from '../lib/content';
+import { loadConcerts, loadVideos } from '../lib/content';
 import { splitConcerts } from '../lib/concerts';
 import About from './About.astro';
 import Booking from './Booking.astro';
@@ -13,6 +13,7 @@ import PastConcerts from './PastConcerts.astro';
 import SectionHeading from './SectionHeading.astro';
 import Hero from './Hero.astro';
 import TopBar from './TopBar.astro';
+import Videos from './Videos.astro';
 
 interface Props {
   lang: Lang;
@@ -24,12 +25,13 @@ const stringsDe = loadStrings('de');
 const path = lang === 'tr' ? '/' : '/de/';
 const alternatePath = lang === 'tr' ? '/de/' : '/';
 const { next, past } = splitConcerts(loadConcerts(), new Date());
+const videos = loadVideos();
 ---
 
 <BaseLayout lang={lang} title={strings.meta.title} description={strings.meta.description} path={path} alternatePath={alternatePath}>
   <a class="skip-link" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Zum Inhalt'}</a>
   <TopBar lang={lang} strings={strings} trPath="/" dePath="/de/" />
-  <Hero strings={strings} />
+  <Hero strings={strings} hasVideos={videos.length > 0} />
   <main id="main">
     <section class="section" aria-labelledby="concerts">
       <SectionHeading nr={1} title={strings.concerts.heading} id="concerts" />
@@ -44,6 +46,14 @@ const { next, past } = splitConcerts(loadConcerts(), new Date());
       <SectionHeading nr={3} title={strings.photos.heading} id="photos" />
       <Gallery strings={strings} />
     </section>
+    {
+      videos.length > 0 && (
+        <section class="section" aria-labelledby="videos">
+          <SectionHeading nr={4} title={strings.videos.heading} id="videos" />
+          <Videos videos={videos} lang={lang} strings={strings} />
+        </section>
+      )
+    }
     <section class="section" aria-labelledby="booking">
       <SectionHeading nr={5} title={strings.booking.heading} id="booking" />
       <Booking strings={strings} stringsTr={stringsTr} stringsDe={stringsDe} />

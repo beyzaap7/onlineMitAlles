@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang, Strings, Video } from '../lib/content';
+
+interface Props {
+  videos: Video[];
+  lang: Lang;
+  strings: Strings;
+}
+const { videos, lang, strings } = Astro.props;
+---
+
+<ul class="videos">
+  {
+    videos.map((v) => (
+      <li>
+        <div class="frame">
+          <a
+            class="yt"
+            href={`https://www.youtube.com/watch?v=${v.id}`}
+            data-yt-id={v.id}
+            data-yt-title={v.title[lang]}
+            rel="noopener"
+          >
+            <Image
+              src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+              alt=""
+              inferSize
+              widths={[480]}
+              sizes="(min-width: 900px) 45vw, 100vw"
+              loading="lazy"
+            />
+            <span class="play">
+              <span aria-hidden="true">▶</span>
+              <span class="visually-hidden">{strings.videos.play}: {v.title[lang]}</span>
+            </span>
+          </a>
+        </div>
+        <p class="title">{v.title[lang]}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import { initYoutubeFacades } from '../scripts/youtube-facade';
+  initYoutubeFacades();
+</script>
+
+<style>
+  .videos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    box-shadow: 5px 5px 0 var(--red);
+  }
+  .yt,
+  .frame :global(.yt-player) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    background: var(--yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    font-size: 1.75rem;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .yt:hover .play {
+    background: var(--red);
+    color: #fff;
+  }
+  .title {
+    margin: 0.75rem 0 0;
+    font-weight: 800;
+  }
+  @media (min-width: 900px) {
+    .videos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
