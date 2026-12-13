@@ -1,6 +1,7 @@
 ---
 import type { Lang, Strings } from '../lib/content';
 import { withBase } from '../lib/paths';
+import ContactDialog from './ContactDialog.astro';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,10 @@ const social = [
 ---
 
 <footer class="footer">
+  <div class="contact">
+    <a class="button contact-button" href={withBase(`${prefix}/kontakt/`)} data-contact-open>{strings.contact.open_button}</a>
+    <a class="mail" href="mailto:mitallesband@gmail.com">mitallesband@gmail.com</a>
+  </div>
   <ul class="links">
     {social.map((s) => <li><a href={s.href} rel="noopener" lang="en">{s.label}</a></li>)}
   </ul>
@@ -27,6 +32,7 @@ const social = [
     <a href="https://www.instagram.com/framedbyesra/" rel="noopener">{strings.footer.photo_credit}</a>
   </p>
   <p class="small">© {new Date().getFullYear()} Mit Alles · Stuttgart</p>
+  <ContactDialog lang={lang} strings={strings} />
 </footer>
 
 <style>
@@ -38,6 +44,27 @@ const social = [
     gap: 0.75rem;
     justify-items: center;
     text-align: center;
+  }
+  .contact {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .contact-button {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--cream-light);
+    box-shadow: 4px 4px 0 var(--red);
+  }
+  .contact-button:hover {
+    background: var(--cream-light);
+  }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--cream-light);
   }
   .links {
     list-style: none;

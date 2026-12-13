@@ -44,4 +44,21 @@ describe.skipIf(!hasDist)('built layout (run `npm run build` first)', () => {
     expect(read('index.html')).not.toMatch(/<script[^>]+src="https?:/);
     expect(read('de/index.html')).not.toMatch(/<script[^>]+src="https?:/);
   });
+
+  it('links every contact opener to the localized fallback page', () => {
+    const tr = read('index.html');
+    expect(tr).toMatch(/<a[^>]*data-contact-open[^>]*data-subject="concert"|<a[^>]*data-subject="concert"[^>]*data-contact-open/);
+    for (const m of tr.matchAll(/<a[^>]*data-contact-open[^>]*>/g)) expect(m[0]).toMatch(/href="[^"]*\/kontakt\/"/);
+    for (const m of read('de/index.html').matchAll(/<a[^>]*data-contact-open[^>]*>/g))
+      expect(m[0]).toMatch(/href="[^"]*\/de\/kontakt\/"/);
+    expect(read('impressum/index.html')).toContain('data-contact-open');
+    expect(tr).toContain('mailto:mitallesband@gmail.com');
+  });
+
+  it('builds the no-JS contact pages with a posting form', () => {
+    for (const page of ['kontakt/index.html', 'de/kontakt/index.html']) {
+      expect(existsSync(join('dist', page)), page).toBe(true);
+      expect(read(page)).toMatch(/<form[^>]*action="https:\/\/formspree\.io\/f\//);
+    }
+  });
 });

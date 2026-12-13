@@ -1,0 +1,64 @@
+---
+import type { Lang, Strings } from '../lib/content';
+import { loadContact } from '../lib/content';
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  lang: Lang;
+  strings: Strings;
+}
+const { lang, strings } = Astro.props;
+const { form_endpoint } = loadContact();
+---
+
+<dialog class="contact-dialog board" aria-labelledby="contact-dialog-title">
+  <div class="head">
+    <h2 id="contact-dialog-title">{strings.contact.heading}</h2>
+    <button type="button" class="close" data-contact-close aria-label={strings.contact.close}>×</button>
+  </div>
+  <ContactForm strings={strings} endpoint={form_endpoint} idPrefix="dlg" lang={lang} />
+</dialog>
+
+<script>
+  import { initContact } from '../scripts/contact';
+  initContact();
+</script>
+
+<style>
+  .contact-dialog {
+    width: min(100vw - 1rem, 32rem);
+    max-height: calc(100dvh - 1rem);
+    overflow: auto;
+    margin: auto;
+    padding: 1.25rem;
+    border: 3px solid var(--cream-light);
+    box-shadow: 6px 6px 0 var(--red);
+    text-align: left;
+  }
+  .contact-dialog::backdrop {
+    background: rgb(27 27 27 / 0.75);
+  }
+  .head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  h2 {
+    margin: 0;
+    color: var(--yellow);
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+  .close {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+</style>

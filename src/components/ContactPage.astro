@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content';
+import { loadContact, loadStrings } from '../lib/content';
+import ContactForm from './ContactForm.astro';
+import Footer from './Footer.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const strings = loadStrings(lang);
+const { form_endpoint } = loadContact();
+const trPath = '/kontakt/';
+const dePath = '/de/kontakt/';
+const title = `${strings.contact.page_title} · Mit Alles`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={title}
+  path={lang === 'tr' ? trPath : dePath}
+  alternatePath={lang === 'tr' ? dePath : trPath}
+>
+  <TopBar lang={lang} strings={strings} trPath={trPath} dePath={dePath} />
+  <main id="main" class="section contact-page">
+    <h1>{strings.contact.heading}</h1>
+    <ContactForm strings={strings} endpoint={form_endpoint} idPrefix="page" lang={lang} />
+  </main>
+  <Footer lang={lang} strings={strings} />
+</BaseLayout>
+
+<style>
+  .contact-page {
+    max-width: 36rem;
+  }
+  h1 {
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+</style>

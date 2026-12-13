@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../lib/content';
 import { loadStrings } from '../lib/content';
 import { loadConcerts, loadVideos } from '../lib/content';
+import { withBase } from '../lib/paths';
 import { splitConcerts } from '../lib/concerts';
 import About from './About.astro';
 import Footer from './Footer.astro';
@@ -33,6 +34,11 @@ const videos = loadVideos();
     <section class="section" aria-labelledby="concerts">
       <SectionHeading nr={1} title={strings.concerts.heading} id="concerts" />
       <NextConcert concert={next} lang={lang} strings={strings} />
+      <p class="concert-question">
+        <a href={withBase(lang === 'de' ? '/de/kontakt/' : '/kontakt/')} data-contact-open data-subject="concert">
+          {strings.contact.concert_link} <span aria-hidden="true">→</span>
+        </a>
+      </p>
       <PastConcerts concerts={past} lang={lang} strings={strings} />
     </section>
     <section class="section" aria-labelledby="about">
@@ -54,3 +60,22 @@ const videos = loadVideos();
   </main>
   <Footer lang={lang} strings={strings} />
 </BaseLayout>
+
+<style>
+  .concert-question {
+    margin: 1.25rem 0 0;
+    font-weight: 800;
+  }
+  .concert-question a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.4rem;
+    color: var(--ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .concert-question a:hover {
+    color: var(--red);
+  }
+</style>

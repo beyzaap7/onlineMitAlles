@@ -1,0 +1,94 @@
+---
+import type { Strings } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  strings: Strings;
+  endpoint: string;
+  idPrefix: string;
+  lang?: 'tr' | 'de';
+}
+const { strings, endpoint, idPrefix, lang = 'tr' } = Astro.props;
+const c = strings.contact;
+const id = (name: string) => `${idPrefix}-${name}`;
+const subjects = (['concert', 'booking', 'event', 'other'] as const).map((key) => ({ key, label: c.subjects[key] }));
+const privacyHref = withBase(lang === 'de' ? '/de/datenschutz/' : '/datenschutz/');
+---
+
+<form class="contact-form" action={endpoint} method="POST">
+  <div class="fields" data-contact-fields>
+    <label for={id('subject')}>{c.subject_label}</label>
+    <select id={id('subject')} name="subject">
+      {subjects.map((s) => <option data-key={s.key} value={s.label}>{s.label}</option>)}
+    </select>
+    <label for={id('name')}>{c.name_label}</label>
+    <input id={id('name')} name="name" type="text" autocomplete="name" required />
+    <label for={id('email')}>{c.email_label}</label>
+    <input id={id('email')} name="email" type="email" autocomplete="email" required />
+    <label for={id('message')}>{c.message_label}</label>
+    <textarea id={id('message')} name="message" rows="5" required></textarea>
+    <div class="visually-hidden" aria-hidden="true">
+      <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="privacy">
+      <a href={privacyHref}>{c.privacy_note}</a>
+    </p>
+    <button class="button" type="submit" data-sending={c.sending}>{c.send}</button>
+  </div>
+  <div class="state" data-contact-success role="status" hidden>
+    <p class="title">{c.success_title}</p>
+    <p>{c.success_text}</p>
+  </div>
+  <p class="state error" data-contact-error role="alert" hidden>{c.error_text}</p>
+</form>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+  }
+  .fields {
+    display: grid;
+    gap: 0.4rem;
+  }
+  label {
+    margin-top: 0.5rem;
+    font-weight: 800;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.75rem;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--cream-light);
+    color: var(--ink);
+    font: inherit;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .privacy {
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+  }
+  .privacy a {
+    color: inherit;
+  }
+  .fields .button {
+    justify-self: start;
+  }
+  .state {
+    margin: 0;
+  }
+  .state .title {
+    font-weight: 900;
+    font-size: 1.2rem;
+    margin: 0 0 0.25rem;
+  }
+  .error {
+    font-weight: 700;
+  }
+</style>
