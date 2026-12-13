@@ -3,13 +3,15 @@ interface Props {
   left: string;
   right?: string;
   href?: string;
+  /** Marks the link as an opener for the contact dialog. */
+  contactOpen?: boolean;
 }
-const { left, right, href } = Astro.props;
+const { left, right, href, contactOpen } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
 <li>
-  <Tag class="menu-row" href={href}>
+  <Tag class="menu-row" href={href} data-contact-open={href && contactOpen ? true : undefined}>
     <span class="left">{left}</span>
     <span class="dots" aria-hidden="true"></span>
     {right && <span class="right">{right}</span>}

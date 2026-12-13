@@ -5,14 +5,16 @@ import m2 from '../assets/photos/hero/member-2.jpg';
 import m3 from '../assets/photos/hero/member-3.jpg';
 import m4 from '../assets/photos/hero/member-4.jpg';
 import m5 from '../assets/photos/hero/member-5.jpg';
-import type { Strings } from '../lib/content';
+import type { Lang, Strings } from '../lib/content';
+import { withBase } from '../lib/paths';
 import MenuRow from './MenuRow.astro';
 
 interface Props {
+  lang: Lang;
   strings: Strings;
   hasVideos: boolean;
 }
-const { strings, hasVideos } = Astro.props;
+const { lang, strings, hasVideos } = Astro.props;
 // One photo per member from the same night (built by scripts/make_hero_members.py), so all five are on the first screen.
 // `y` is the vertical focus point for the crop.
 const members = [
@@ -55,6 +57,12 @@ const rows = [
     <p class="board-title" aria-hidden="true" lang="de">Mit Alles</p>
     <ul class="menu">
       {rows.map((r) => <MenuRow left={r.label} right={`Nr.${r.nr}`} href={r.href} />)}
+      <MenuRow
+        left={strings.contact.menu_row}
+        right="→"
+        href={withBase(lang === 'de' ? '/de/kontakt/' : '/kontakt/')}
+        contactOpen
+      />
     </ul>
   </nav>
 </div>

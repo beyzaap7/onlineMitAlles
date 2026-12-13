@@ -29,7 +29,7 @@ const videos = loadVideos();
 <BaseLayout lang={lang} title={strings.meta.title} description={strings.meta.description} path={path} alternatePath={alternatePath}>
   <a class="skip-link" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Zum Inhalt'}</a>
   <TopBar lang={lang} strings={strings} trPath="/" dePath="/de/" />
-  <Hero strings={strings} hasVideos={videos.length > 0} />
+  <Hero lang={lang} strings={strings} hasVideos={videos.length > 0} />
   <main id="main">
     <section class="section" aria-labelledby="concerts">
       <SectionHeading nr={1} title={strings.concerts.heading} id="concerts" />
