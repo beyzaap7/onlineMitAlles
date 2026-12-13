@@ -1,0 +1,37 @@
+---
+import type { Concert, Lang, Strings } from '../lib/content';
+import { shortDate } from '../lib/concerts';
+import MenuRow from './MenuRow.astro';
+
+interface Props {
+  concerts: Concert[];
+  lang: Lang;
+  strings: Strings;
+}
+const { concerts, strings } = Astro.props;
+const describe = (c: Concert) =>
+  [c.title, [c.venue, c.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+---
+
+{
+  concerts.length > 0 && (
+    <div class="past">
+      <h3>{strings.concerts.past_heading}</h3>
+      <ul class="menu">
+        {concerts.map((c) => (
+          <MenuRow left={shortDate(c.date)} right={describe(c)} />
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .past {
+    margin-top: 2.5rem;
+    max-width: 34rem;
+  }
+  .past :global(.left) {
+    font-variant-numeric: tabular-nums;
+  }
+</style>

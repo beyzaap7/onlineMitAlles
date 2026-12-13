@@ -2,7 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../lib/content';
 import { loadStrings } from '../lib/content';
+import { loadConcerts } from '../lib/content';
+import { splitConcerts } from '../lib/concerts';
 import Footer from './Footer.astro';
+import NextConcert from './NextConcert.astro';
+import PastConcerts from './PastConcerts.astro';
+import SectionHeading from './SectionHeading.astro';
 import Hero from './Hero.astro';
 import TopBar from './TopBar.astro';
 
@@ -13,6 +18,7 @@ const { lang } = Astro.props;
 const strings = loadStrings(lang);
 const path = lang === 'tr' ? '/' : '/de/';
 const alternatePath = lang === 'tr' ? '/de/' : '/';
+const { next, past } = splitConcerts(loadConcerts(), new Date());
 ---
 
 <BaseLayout lang={lang} title={strings.meta.title} description={strings.meta.description} path={path} alternatePath={alternatePath}>
@@ -20,6 +26,11 @@ const alternatePath = lang === 'tr' ? '/de/' : '/';
   <TopBar lang={lang} strings={strings} trPath="/" dePath="/de/" />
   <Hero strings={strings} />
   <main id="main">
+    <section class="section" aria-labelledby="concerts">
+      <SectionHeading nr={1} title={strings.concerts.heading} id="concerts" />
+      <NextConcert concert={next} lang={lang} strings={strings} />
+      <PastConcerts concerts={past} lang={lang} strings={strings} />
+    </section>
   </main>
   <Footer lang={lang} strings={strings} />
 </BaseLayout>

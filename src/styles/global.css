@@ -233,3 +233,7 @@ a.menu-row:focus-visible .left {
   background: var(--yellow);
   color: var(--ink);
 }
+
+main > .section:first-child {
+  padding-top: calc(var(--gap) * 2.75);
+}

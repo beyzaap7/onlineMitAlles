@@ -1,0 +1,99 @@
+---
+import type { Concert, Lang, Strings } from '../lib/content';
+import { formatConcertDate } from '../lib/concerts';
+
+interface Props {
+  concert: Concert | null;
+  lang: Lang;
+  strings: Strings;
+}
+const { concert, lang, strings } = Astro.props;
+const s = strings.concerts;
+const place = concert ? [concert.venue, concert.city].filter(Boolean).join(', ') : '';
+---
+
+{
+  concert ? (
+    <div class="board next">
+      {concert.title && <p class="title">{concert.title}</p>}
+      <p class="date">{formatConcertDate(concert.date, lang)}</p>
+      {concert.time && <p class="time">{concert.time}</p>}
+      {place && <p class="place">{place}</p>}
+      {concert.price_note && <p class="price">{concert.price_note[lang]}</p>}
+      {concert.pretix_url ? (
+        <>
+          <a
+            class="button buy"
+            href={concert.pretix_url}
+            data-pretix-event={concert.pretix_url}
+            data-lang={lang}
+            data-loading={s.buy_loading}
+            rel="noopener"
+          >
+            {s.buy_button}
+          </a>
+          {concert.door_sales && <p class="note">{s.door_sales_note}</p>}
+        </>
+      ) : (
+        concert.door_sales && <p class="door">{s.door_only}</p>
+      )}
+    </div>
+  ) : (
+    <div class="board next empty">
+      <p class="title">{s.empty_title}</p>
+      <p>{s.empty_text}</p>
+      <a class="button secondary" href="https://www.instagram.com/mitallesband/" rel="noopener">
+        {s.instagram_button}
+      </a>
+    </div>
+  )
+}
+
+<script>
+  import { initPretixButtons } from '../scripts/pretix';
+  initPretixButtons();
+</script>
+
+<style>
+  .next {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+    max-width: 34rem;
+  }
+  .next p {
+    margin: 0;
+  }
+  .title {
+    color: var(--yellow);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .date {
+    font-weight: 900;
+    font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+  }
+  .time,
+  .place {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .price,
+  .note {
+    opacity: 0.9;
+  }
+  .door {
+    font-weight: 800;
+    color: var(--yellow);
+    margin-top: 0.5rem;
+  }
+  .button {
+    margin-top: 1rem;
+  }
+  .empty p:not(.title) {
+    margin-bottom: 0.25rem;
+  }
+</style>
