@@ -62,7 +62,6 @@ Open `content/concerts.yaml` and add a block at the end:
 
 - Gallery: every `.jpg` in `src/assets/photos/gallery/` is shown, sorted by file name.
 - Hero photo: `src/assets/photos/hero/hero.jpg`.
-- Press photos for venues: `public/press/mit-alles-press.zip` (with `CREDITS.txt`).
 
 All photos are by Esra ([@framedbyesra](https://www.instagram.com/framedbyesra/)) and must be credited. Before adding photos, prepare them with the script, which turns them the right way up, makes them smaller and removes the camera data (EXIF):
 

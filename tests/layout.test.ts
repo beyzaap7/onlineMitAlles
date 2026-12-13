@@ -30,6 +30,16 @@ describe.skipIf(!hasDist)('built layout (run `npm run build` first)', () => {
     expect(allFiles('dist').some((f) => /montserrat.*latin-ext.*\.woff2$/i.test(f))).toBe(true);
   });
 
+  it('has no venue section and no press kit anymore', () => {
+    for (const page of ['index.html', 'de/index.html']) {
+      const html = read(page);
+      expect(html).not.toContain('id="booking"');
+      expect(html).not.toContain('mit-alles-press.zip');
+      expect(html).not.toContain('Nr.5');
+    }
+    expect(existsSync('dist/press')).toBe(false);
+  });
+
   it('loads no third-party script on the home pages', () => {
     expect(read('index.html')).not.toMatch(/<script[^>]+src="https?:/);
     expect(read('de/index.html')).not.toMatch(/<script[^>]+src="https?:/);

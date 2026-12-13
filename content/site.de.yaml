@@ -12,7 +12,6 @@ nav:
   about: Wer wir sind
   photos: Fotos
   videos: Videos
-  booking: Für Veranstalter
   language_label: Sprache
   other_language: Türkische Version
 
@@ -63,26 +62,6 @@ photos:
 videos:
   heading: Videos
   play: Video abspielen
-
-booking:
-  heading: Für Veranstalter
-  text: >
-    Mit Alles ist eine türkische Rockband aus Stuttgart mit fünf Musikern.
-    Unser Repertoire besteht vor allem aus türkischen Rock-Covern, eigene Songs
-    sind in Arbeit. 2026 haben wir drei Konzerte gespielt, zwei davon im
-    TIMBALES Blaustern in Stuttgart. Für Konzert- und Veranstaltungsanfragen
-    schreiben Sie uns gern eine E-Mail. Pressefotos können Sie unten
-    herunterladen.
-  press_download: Pressefotos herunterladen (ZIP)
-  press_bio_heading: Kurzbiografie
-  press_bio: >
-    Mit Alles ist eine fünfköpfige türkische Rockband aus Stuttgart: Murat
-    (Gesang), Yılmaz (Leadgitarre), Egemen (Rhythmusgitarre), Gökhan (Bass) und
-    Eril (Schlagzeug). Auf der Bühne spielt die Band vor allem türkische
-    Rock-Cover, eigene Songs sind in Arbeit.
-  copy: Text kopieren
-  copied: Kopiert
-  contact_button: E-Mail schreiben
 
 footer:
   impressum: Impressum
