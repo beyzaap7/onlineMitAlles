@@ -1,0 +1,17 @@
+---
+interface Props {
+  left: string;
+  right?: string;
+  href?: string;
+}
+const { left, right, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<li>
+  <Tag class="menu-row" href={href}>
+    <span class="left">{left}</span>
+    <span class="dots" aria-hidden="true"></span>
+    {right && <span class="right">{right}</span>}
+  </Tag>
+</li>

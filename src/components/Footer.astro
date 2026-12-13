@@ -1,0 +1,74 @@
+---
+import type { Lang, Strings } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  strings: Strings;
+}
+const { lang, strings } = Astro.props;
+const prefix = lang === 'de' ? '/de' : '';
+const social = [
+  { label: 'Instagram', href: 'https://www.instagram.com/mitallesband/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@mitallesband' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@mitallesband' },
+];
+---
+
+<footer class="footer">
+  <ul class="links">
+    {social.map((s) => <li><a href={s.href} rel="noopener" lang="en">{s.label}</a></li>)}
+  </ul>
+  <ul class="links legal">
+    <li><a href={withBase(`${prefix}/impressum/`)}>{strings.footer.impressum}</a></li>
+    <li><a href={withBase(`${prefix}/datenschutz/`)}>{strings.footer.datenschutz}</a></li>
+  </ul>
+  <p class="credit">
+    <a href="https://www.instagram.com/framedbyesra/" rel="noopener">{strings.footer.photo_credit}</a>
+  </p>
+  <p class="small">© {new Date().getFullYear()} Mit Alles · Stuttgart</p>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: var(--cream-light);
+    padding: calc(var(--gap) * 1.5) var(--gap);
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--yellow);
+  }
+  .legal {
+    font-size: 0.85rem;
+  }
+  .credit,
+  .small {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .credit a {
+    color: var(--yellow);
+  }
+</style>

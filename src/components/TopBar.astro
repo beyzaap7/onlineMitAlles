@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-white.png';
+import type { Lang, Strings } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  strings: Strings;
+  /** Route of the same page in Turkish and German, without the base. */
+  trPath: string;
+  dePath: string;
+}
+const { lang, strings, trPath, dePath } = Astro.props;
+---
+
+<header class="topbar">
+  <a class="brand" href={withBase(lang === 'tr' ? '/' : '/de/')}>
+    <Image src={logo} alt="" width={44} height={44} densities={[1, 2]} class="logo" />
+    <span class="name"><span lang="de">Mit Alles</span> <span class="sep" aria-hidden="true">·</span> <span lang="de">Stuttgart</span></span>
+  </a>
+  <nav class="langs" aria-label={strings.nav.language_label}>
+    <a href={withBase(trPath)} lang="tr" hreflang="tr" aria-current={lang === 'tr' ? 'true' : undefined}
+      >TR<span class="visually-hidden"> Türkçe</span></a
+    >
+    <span aria-hidden="true">|</span>
+    <a href={withBase(dePath)} lang="de" hreflang="de" aria-current={lang === 'de' ? 'true' : undefined}
+      >DE<span class="visually-hidden"> Deutsch</span></a
+    >
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--bar-h);
+    padding: 0.35rem var(--gap);
+    background: var(--red);
+    color: #fff;
+    border-bottom: 3px solid var(--ink);
+  }
+  .brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+  }
+  .name {
+    font-size: clamp(0.7rem, 3.1vw, 0.95rem);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .logo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+  .sep {
+    color: var(--yellow);
+  }
+  .langs {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 0.1rem;
+    font-weight: 900;
+  }
+  .langs a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .langs a[aria-current='true'] {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+</style>

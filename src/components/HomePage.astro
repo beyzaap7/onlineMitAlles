@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content';
+import { loadStrings } from '../lib/content';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const strings = loadStrings(lang);
+const path = lang === 'tr' ? '/' : '/de/';
+const alternatePath = lang === 'tr' ? '/de/' : '/';
+---
+
+<BaseLayout lang={lang} title={strings.meta.title} description={strings.meta.description} path={path} alternatePath={alternatePath}>
+  <a class="skip-link" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Zum Inhalt'}</a>
+  <TopBar lang={lang} strings={strings} trPath="/" dePath="/de/" />
+  <Hero strings={strings} />
+  <main id="main">
+  </main>
+  <Footer lang={lang} strings={strings} />
+</BaseLayout>

@@ -1,0 +1,235 @@
+:root {
+  --cream: #f3ead7;
+  --cream-light: #fff6dc;
+  --red: #c8281e;
+  --red-dark: #9e1f17;
+  --yellow: #f6c21c;
+  --ink: #1b1b1b;
+  --ink-soft: #3a3632;
+
+  --font: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --gap: clamp(1rem, 4vw, 2rem);
+  --measure: 38rem;
+  --radius: 4px;
+  --bar-h: 3.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar-h) + 0.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--cream-light);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Headings: Montserrat Black, uppercase, letter-spaced */
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.nr {
+  display: block;
+  color: var(--red);
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+}
+
+.section {
+  padding: calc(var(--gap) * 2) var(--gap);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.section + .section {
+  border-top: 3px solid var(--ink);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+/* Dotted menu rows: "left ........ right" */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  text-decoration: none;
+}
+
+.menu-row .dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 3px dotted currentColor;
+  opacity: 0.55;
+  transform: translateY(-0.3em);
+}
+
+.menu-row .left {
+  font-weight: 800;
+}
+
+.menu-row .right {
+  text-align: right;
+}
+
+a.menu-row:hover .left,
+a.menu-row:focus-visible .left {
+  color: var(--yellow);
+}
+
+/* Black menu-board panel */
+.board {
+  background: var(--ink);
+  color: var(--cream-light);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.board h3 {
+  color: var(--yellow);
+}
+
+/* Tilted yellow sticker */
+.sticker {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.8rem;
+  transform: rotate(-4deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.button:hover {
+  background: var(--red-dark);
+}
+
+.button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.button[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.button.secondary {
+  background: var(--cream-light);
+  color: var(--ink);
+}
+
+.board .button {
+  border-color: var(--cream-light);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.board .button.secondary {
+  background: var(--yellow);
+  color: var(--ink);
+}

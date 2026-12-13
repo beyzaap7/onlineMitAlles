@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+import hero from '../assets/photos/hero/hero.jpg';
+import type { Strings } from '../lib/content';
+import MenuRow from './MenuRow.astro';
+
+interface Props {
+  strings: Strings;
+}
+const { strings } = Astro.props;
+const rows = [
+  { nr: 1, label: strings.nav.concerts, href: '#concerts' },
+  { nr: 2, label: strings.nav.about, href: '#about' },
+  { nr: 3, label: strings.nav.photos, href: '#photos' },
+  { nr: 4, label: strings.nav.videos, href: '#videos' },
+  { nr: 5, label: strings.nav.booking, href: '#booking' },
+];
+---
+
+<div class="hero">
+  <h1 class="visually-hidden" lang="de">Mit Alles</h1>
+  <div class="photo">
+    <Picture
+      src={hero}
+      alt={strings.hero.photo_alt}
+      formats={['avif', 'webp']}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 900px) 50vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <p class="sticker tag">{strings.hero.tag}</p>
+  </div>
+  <nav class="board menu-board" aria-label="Menü">
+    <p class="board-title" aria-hidden="true" lang="de">Mit Alles</p>
+    <ul class="menu">
+      {rows.map((r) => <MenuRow left={r.label} right={`Nr.${r.nr}`} href={r.href} />)}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+  }
+  .photo {
+    position: relative;
+  }
+  .photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  .tag {
+    position: absolute;
+    left: var(--gap);
+    bottom: -1.1rem;
+    margin: 0;
+    font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+  }
+  .menu-board {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - var(--bar-h));
+      background: var(--ink);
+      border-bottom: 3px solid var(--ink);
+    }
+    .photo :global(picture),
+    .photo :global(img) {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .tag {
+      bottom: var(--gap);
+    }
+    .menu-board {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 3rem clamp(2rem, 5vw, 4rem);
+    }
+    .board-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin-top: 0;
+      color: var(--yellow);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 2rem;
+    }
+    .menu-board :global(.menu-row) {
+      font-size: 1.35rem;
+      padding: 0.6rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .menu-board :global(.right) {
+      color: var(--red);
+      font-weight: 900;
+      filter: brightness(1.4);
+    }
+  }
+</style>
