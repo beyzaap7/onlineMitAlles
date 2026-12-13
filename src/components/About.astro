@@ -1,0 +1,37 @@
+---
+import type { Strings } from '../lib/content';
+import MenuRow from './MenuRow.astro';
+
+interface Props {
+  strings: Strings;
+}
+const { strings } = Astro.props;
+---
+
+<div class="about">
+  <p class="prose bio">{strings.about.bio}</p>
+  <ul class="menu members">
+    {strings.about.members.map((m) => <MenuRow left={m.name} right={m.role} />)}
+  </ul>
+</div>
+
+<style>
+  .about {
+    display: grid;
+    gap: 2rem;
+  }
+  .bio {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .members {
+    max-width: 28rem;
+    font-size: 1.1rem;
+  }
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: 3fr 2fr;
+      align-items: start;
+    }
+  }
+</style>

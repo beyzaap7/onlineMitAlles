@@ -1,0 +1,99 @@
+---
+import type { Strings } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  strings: Strings;
+  stringsTr: Strings;
+  stringsDe: Strings;
+}
+const { strings, stringsTr, stringsDe } = Astro.props;
+const b = strings.booking;
+const bios = [
+  { id: 'press-bio-tr', lang: 'tr', label: 'Türkçe', text: stringsTr.booking.press_bio.trim() },
+  { id: 'press-bio-de', lang: 'de', label: 'Deutsch', text: stringsDe.booking.press_bio.trim() },
+];
+---
+
+<div class="booking">
+  <p class="prose">{b.text}</p>
+  <div class="actions">
+    <a class="button" href="mailto:mitallesband@gmail.com">{b.contact_button}</a>
+    <a class="button secondary" href={withBase('/press/mit-alles-press.zip')} download>{b.press_download}</a>
+  </div>
+  <h3>{b.press_bio_heading}</h3>
+  <div class="bios">
+    {
+      bios.map((bio) => (
+        <div class="bio">
+          <label for={bio.id}>{bio.label}</label>
+          <textarea id={bio.id} lang={bio.lang} readonly rows="8">{bio.text}</textarea>
+          <button class="button secondary copy" type="button" data-copy-target={bio.id} data-copied={b.copied}>
+            {b.copy}
+          </button>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mail">mitallesband@gmail.com</p>
+</div>
+
+<script>
+  import { initCopyButtons } from '../scripts/copy-text';
+  initCopyButtons();
+</script>
+
+<style>
+  .booking {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .booking p {
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  h3 {
+    margin: 1rem 0 0;
+  }
+  .bios {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .bio {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+  label {
+    font-weight: 800;
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 0.75rem;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--cream-light);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .copy {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .mail {
+    font-weight: 800;
+  }
+  @media (min-width: 900px) {
+    .bios {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

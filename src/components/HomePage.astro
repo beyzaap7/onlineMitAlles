@@ -4,6 +4,8 @@ import type { Lang } from '../lib/content';
 import { loadStrings } from '../lib/content';
 import { loadConcerts } from '../lib/content';
 import { splitConcerts } from '../lib/concerts';
+import About from './About.astro';
+import Booking from './Booking.astro';
 import Footer from './Footer.astro';
 import NextConcert from './NextConcert.astro';
 import PastConcerts from './PastConcerts.astro';
@@ -16,6 +18,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const strings = loadStrings(lang);
+const stringsTr = loadStrings('tr');
+const stringsDe = loadStrings('de');
 const path = lang === 'tr' ? '/' : '/de/';
 const alternatePath = lang === 'tr' ? '/de/' : '/';
 const { next, past } = splitConcerts(loadConcerts(), new Date());
@@ -30,6 +34,14 @@ const { next, past } = splitConcerts(loadConcerts(), new Date());
       <SectionHeading nr={1} title={strings.concerts.heading} id="concerts" />
       <NextConcert concert={next} lang={lang} strings={strings} />
       <PastConcerts concerts={past} lang={lang} strings={strings} />
+    </section>
+    <section class="section" aria-labelledby="about">
+      <SectionHeading nr={2} title={strings.about.heading} id="about" />
+      <About strings={strings} />
+    </section>
+    <section class="section" aria-labelledby="booking">
+      <SectionHeading nr={5} title={strings.booking.heading} id="booking" />
+      <Booking strings={strings} stringsTr={stringsTr} stringsDe={stringsDe} />
     </section>
   </main>
   <Footer lang={lang} strings={strings} />
