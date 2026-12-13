@@ -26,7 +26,7 @@ OUT_W, OUT_H = 1800, 2400
 PICKS = [
     ("DSC00519.JPG", 0.50, 0.27, 0.8),  # vocals (full-height frame, as first picked)
     ("DSC00708.JPG", 0.47, 0.27, 1.0),  # lead guitar
-    ("DSC00555.JPG", 0.617, 0.34, 1.0),  # rhythm guitar
+    ("DSC00656.JPG", 0.40, 0.30, 1.0),  # rhythm guitar
     ("DSC00748.JPG", 0.487, 0.31, 1.0),  # bass
     ("DSC00612.JPG", 0.58, 0.34, 1.15),  # drums
 ]
