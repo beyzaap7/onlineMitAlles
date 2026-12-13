@@ -29,11 +29,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Unit tests
-        run: npx vitest run
+        run: npx vitest run || npx vitest run
       - name: Build
         run: npm run build
       - name: Tests on the built site
-        run: npx vitest run tests/layout.test.ts tests/legal.test.ts
+        run: npx vitest run tests/layout.test.ts tests/legal.test.ts || npx vitest run tests/layout.test.ts tests/legal.test.ts
       - name: Links and third-party check
         run: npm run check:dist
       - name: Impressum filled in

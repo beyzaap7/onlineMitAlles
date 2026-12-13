@@ -58,6 +58,22 @@ describe('NextConcert', () => {
   });
 });
 
+describe('NextConcert free-text title', () => {
+  it('marks a bandmate-written title so CSS does not uppercase it (MIT must not become MİT)', async () => {
+    const html = await render(NextConcert, { concert: { ...base, title: 'Parti Mit Alles' }, lang: 'tr', strings: tr });
+    expect(html).toMatch(/class="[^"]*free-text[^"]*"[^>]*>Parti Mit Alles</);
+  });
+});
+
+describe('NextConcert stale guard', () => {
+  it('ships the concert date and a hidden coming-soon fallback', async () => {
+    const html = await render(NextConcert, { concert: base, lang: 'tr', strings: tr });
+    expect(html).toContain('data-concert-date="2027-03-06"');
+    expect(html).toMatch(/data-fallback[^>]*hidden|hidden[^>]*data-fallback/);
+    expect(html).toContain('Izgara ısınıyor.');
+  });
+});
+
 describe('PastConcerts', () => {
   it('lists past nights and never shows a place for the party', async () => {
     const html = await render(PastConcerts, {

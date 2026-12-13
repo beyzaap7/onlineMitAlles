@@ -4,6 +4,8 @@ The website of Mit Alles, a Turkish rock band from Stuttgart. Turkish at `/`, Ge
 
 It is a static site built with [Astro](https://astro.build). Every push to `main` builds and publishes it to GitHub Pages, and it also rebuilds by itself every night, so past concerts move to the "past concerts" list without anyone touching anything.
 
+GitHub pauses nightly runs in a repository that has had no commits for 60 days. If that happens, the "Actions" tab shows a banner with an "Enable workflow" button: click it. Until then the page itself still hides a concert's ticket button once the concert day is over, so nobody can buy a ticket for a past night.
+
 ## Changing the site without coding
 
 All texts, concerts and videos live in plain files in the `content/` folder. You can change them directly on github.com:

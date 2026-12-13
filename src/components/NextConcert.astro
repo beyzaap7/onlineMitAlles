@@ -14,8 +14,9 @@ const place = concert ? [concert.venue, concert.city].filter(Boolean).join(', ')
 
 {
   concert ? (
-    <div class="board next">
-      {concert.title && <p class="title">{concert.title}</p>}
+    <>
+    <div class="board next" data-concert-date={concert.date}>
+      {concert.title && <p class="title free-text">{concert.title}</p>}
       <p class="date">{formatConcertDate(concert.date, lang)}</p>
       {concert.time && <p class="time">{concert.time}</p>}
       {place && <p class="place">{place}</p>}
@@ -38,6 +39,14 @@ const place = concert ? [concert.venue, concert.city].filter(Boolean).join(', ')
         concert.door_sales && <p class="door">{s.door_only}</p>
       )}
     </div>
+    <div class="board next empty" data-fallback hidden>
+      <p class="title">{s.empty_title}</p>
+      <p>{s.empty_text}</p>
+      <a class="button secondary" href="https://www.instagram.com/mitallesband/" rel="noopener">
+        {s.instagram_button}
+      </a>
+    </div>
+    </>
   ) : (
     <div class="board next empty">
       <p class="title">{s.empty_title}</p>
@@ -51,6 +60,8 @@ const place = concert ? [concert.venue, concert.city].filter(Boolean).join(', ')
 
 <script>
   import { initPretixButtons } from '../scripts/pretix';
+  import { hideStaleConcert } from '../scripts/stale-concert';
+  hideStaleConcert();
   initPretixButtons();
 </script>
 
@@ -71,6 +82,12 @@ const place = concert ? [concert.venue, concert.city].filter(Boolean).join(', ')
     letter-spacing: 0.05em;
     font-size: clamp(1.35rem, 5vw, 1.75rem);
     line-height: 1.2;
+  }
+  .free-text {
+    text-transform: none;
+  }
+  .next[hidden] {
+    display: none;
   }
   .date {
     font-weight: 900;
