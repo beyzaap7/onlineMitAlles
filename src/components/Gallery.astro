@@ -1,0 +1,144 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+import type { Strings } from '../lib/content';
+
+interface Props {
+  strings: Strings;
+}
+const { strings } = Astro.props;
+const s = strings.photos;
+
+// Every .jpg in src/assets/photos/gallery/ is shown, sorted by file name.
+const modules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/gallery/*.{jpg,jpeg,JPG,JPEG}', {
+  eager: true,
+});
+const files = Object.keys(modules).sort();
+const photos = await Promise.all(
+  files.map(async (file, i) => {
+    const src = modules[file].default;
+    const full = await getImage({ src, width: 1600, format: 'webp' });
+    return { src, full: full.src, alt: `${s.photo_alt} (${i + 1}/${files.length})` };
+  }),
+);
+---
+
+<ul class="grid">
+  {
+    photos.map((p) => (
+      <li>
+        <a href={p.full} data-lightbox>
+          <Image src={p.src} alt={p.alt} widths={[300, 600]} sizes="(min-width: 900px) 30vw, 50vw" loading="lazy" />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<p class="credit">
+  <a href="https://www.instagram.com/framedbyesra/" rel="noopener">{s.credit}</a>
+</p>
+
+<dialog class="lightbox" aria-label={strings.photos.heading}>
+  <img alt="" />
+  <div class="controls">
+    <button type="button" data-action="prev" aria-label={s.previous}>‹</button>
+    <span class="counter" aria-live="polite"></span>
+    <button type="button" data-action="next" aria-label={s.next}>›</button>
+    <button type="button" data-action="close" aria-label={s.close}>×</button>
+  </div>
+</dialog>
+
+<script>
+  import { initLightbox } from '../scripts/lightbox';
+  initLightbox();
+</script>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .grid a {
+    display: block;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+  }
+  .grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: opacity 0.15s ease;
+  }
+  .grid a:hover img {
+    opacity: 0.85;
+  }
+  .credit {
+    margin: 1rem 0 0;
+    font-weight: 700;
+  }
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(17, 17, 17, 0.96);
+    color: var(--cream-light);
+  }
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  .lightbox img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    padding: 0.5rem;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+  .controls button {
+    min-width: 48px;
+    min-height: 48px;
+    border: 3px solid var(--cream-light);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--cream-light);
+    font: inherit;
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .controls button:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--ink);
+  }
+  .counter {
+    min-width: 4.5rem;
+    text-align: center;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
