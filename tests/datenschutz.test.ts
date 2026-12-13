@@ -14,4 +14,13 @@ describe('Datenschutz text', () => {
     const mail = text.slice(text.indexOf('Kontakt per E-Mail'));
     expect(mail.slice(0, mail.indexOf('<h2'))).toContain('USA');
   });
+  it('describes the contact form and that data goes out only on submit', async () => {
+    const text = await html();
+    expect(text).toContain('Kontaktformular</h2>');
+    const part = text.slice(text.indexOf('Kontaktformular</h2>'));
+    const section = part.slice(0, part.indexOf('<h2'));
+    expect(section).toContain('Formspree');
+    expect(section).toContain('erst übertragen, wenn Sie');
+    expect(section).toContain('USA');
+  });
 });

@@ -38,6 +38,7 @@ content/concerts.yaml: [3].date: use YYYY-MM-DD, for example 2026-11-21
 | `content/site.tr.yaml` | All Turkish texts |
 | `content/site.de.yaml` | All German texts (same fields as the Turkish file) |
 | `content/legal.yaml` | Name and address for the Impressum |
+| `content/contact.yaml` | The Formspree address the contact form sends to |
 
 Every file starts with a comment block that explains each field with an example.
 
@@ -87,6 +88,19 @@ The site does not sell tickets itself. It opens the pretix shop of the concert i
 
 The pretix code is only loaded when a visitor presses the ticket button. Opening the page does not contact pretix (privacy, see the Datenschutz page). If pretix cannot be loaded, the button takes the visitor straight to the pretix shop page.
 
+## Contact form (Formspree)
+
+The "Bize yazın / Schreib uns" form sends messages through Formspree, which forwards them to mitallesband@gmail.com. Nothing is sent to Formspree until a visitor presses the send button.
+
+To set it up or move it to another account:
+
+1. Create a free account on formspree.io with mitallesband@gmail.com.
+2. Create a new form. Formspree shows its address, for example `https://formspree.io/f/abcd1234`.
+3. Put that address into `content/contact.yaml` as `form_endpoint`.
+4. Send a test message through the site. Formspree asks you by e-mail to confirm the first message; after that, messages arrive in the inbox.
+
+Visitors without JavaScript get the same form on its own page (`/kontakt/`, `/de/kontakt/`).
+
 ## The domain
 
 The site runs at `https://beyzaap7.github.io/onlineMitAlles/` until a domain is bought. To switch to a domain such as `onlinemitalles.com`:
@@ -100,7 +114,7 @@ The site runs at `https://beyzaap7.github.io/onlineMitAlles/` until a domain is 
 
 ## Before the site goes public
 
-The deploy stops with "Impressum is not filled in yet" until `content/legal.yaml` holds a real name and address. A c/o address or an Impressum service address is fine. The Datenschutz text is a draft and should be checked before launch.
+The deploy stops with "Not ready to go public, still placeholders" until `content/legal.yaml` holds a real name and address and `content/contact.yaml` holds the Formspree address. A c/o address or an Impressum service address is fine. The Datenschutz text is a draft and should be checked before launch.
 
 ## For developers
 
@@ -112,7 +126,7 @@ npm run dev            # local site at http://localhost:4321/onlineMitAlles/
 npm test               # unit tests
 npm run build          # build into dist/
 npm run check:dist     # links resolve, no third-party loads
-npm run check:launch   # Impressum filled in
+npm run check:launch   # Impressum and form address filled in
 npm run check:forbidden  # names that must never appear, and photo EXIF
 ```
 
