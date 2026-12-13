@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content';
+import { loadStrings } from '../lib/content';
+import DatenschutzContent from './DatenschutzContent.astro';
+import Footer from './Footer.astro';
+import ImpressumContent from './ImpressumContent.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+  lang: Lang;
+  kind: 'impressum' | 'datenschutz';
+}
+const { lang, kind } = Astro.props;
+const strings = loadStrings(lang);
+const trPath = `/${kind}/`;
+const dePath = `/de/${kind}/`;
+const title = kind === 'impressum' ? 'Impressum' : 'Datenschutzerklärung';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · Mit Alles`}
+  description={`${title} · Mit Alles`}
+  path={lang === 'tr' ? trPath : dePath}
+  alternatePath={lang === 'tr' ? dePath : trPath}
+>
+  <TopBar lang={lang} strings={strings} trPath={trPath} dePath={dePath} />
+  <main id="main" class="section legal">
+    {strings.legal.notice && <p class="notice">{strings.legal.notice}</p>}
+    <div lang="de">
+      {kind === 'impressum' ? <ImpressumContent /> : <DatenschutzContent />}
+    </div>
+  </main>
+  <Footer lang={lang} strings={strings} />
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 46rem;
+  }
+  .legal :global(h1) {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+  .legal :global(h2) {
+    font-size: 1.15rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal :global(p),
+  .legal :global(li) {
+    max-width: var(--measure);
+  }
+  .notice {
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+  }
+</style>
