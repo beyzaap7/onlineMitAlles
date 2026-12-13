@@ -16,7 +16,7 @@ const { lang, strings, trPath, dePath } = Astro.props;
 
 <header class="topbar">
   <a class="brand" href={withBase(lang === 'tr' ? '/' : '/de/')}>
-    <Image src={logo} alt="" width={44} height={44} densities={[1, 2]} class="logo" />
+    <Image src={logo} alt="" width={44} height={44} densities={[1, 2]} loading="eager" class="logo" />
     <span class="name"><span lang="de">Mit Alles</span> <span class="sep" aria-hidden="true">·</span> <span lang="de">Stuttgart</span></span>
   </a>
   <nav class="langs" aria-label={strings.nav.language_label}>
@@ -85,8 +85,9 @@ const { lang, strings, trPath, dePath } = Astro.props;
     text-decoration: none;
   }
   .langs a[aria-current='true'] {
-    color: var(--yellow);
+    color: #fff;
     text-decoration: underline;
+    text-decoration-color: var(--yellow);
     text-decoration-thickness: 3px;
     text-underline-offset: 4px;
   }

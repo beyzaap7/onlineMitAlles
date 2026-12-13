@@ -28,7 +28,7 @@ const bios = [
         <div class="bio">
           <label for={bio.id}>{bio.label}</label>
           <textarea id={bio.id} lang={bio.lang} readonly rows="8">{bio.text}</textarea>
-          <button class="button secondary copy" type="button" data-copy-target={bio.id} data-copied={b.copied}>
+          <button class="button secondary copy" type="button" aria-live="polite" data-copy-target={bio.id} data-copied={b.copied}>
             {b.copy}
           </button>
         </div>

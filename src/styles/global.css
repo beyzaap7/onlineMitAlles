@@ -53,8 +53,15 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.topbar :focus-visible,
+.board :focus-visible,
+.footer :focus-visible,
+dialog :focus-visible {
+  outline-color: var(--yellow);
 }
 
 .skip-link {
