@@ -1,7 +1,7 @@
 # Mit Alles website: design
 
 Date: 2026-12-13
-Status: approved by the user on 2026-12-13
+Status: approved by the user on 2026-12-13. Amended 2026-12-14 by `2026-12-14-contact-form-design.md` (Nr.5 removed, contact form added).
 
 ## 1. Intent
 
