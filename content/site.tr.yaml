@@ -1,0 +1,91 @@
+# All Turkish texts of the site. The German file (site.de.yaml) has exactly the
+# same fields. Change only the text after the colon. Text with a colon or a
+# special character inside goes in quotes. Long text uses ">" and continues
+# on the next lines, indented.
+
+meta:
+  title: "Mit Alles · Stuttgart'tan Türkçe rock"
+  description: "Mit Alles, Stuttgart'ta Türkçe rock çalan beş kişilik bir grup. Sıradaki konser, fotoğraflar, videolar ve mekânlar için iletişim."
+
+nav:
+  concerts: Sıradaki konser
+  about: Biz kimiz
+  photos: Fotoğraflar
+  videos: Videolar
+  booking: Mekânlar için
+  language_label: Dil
+  other_language: Almanca sürüm
+
+hero:
+  tag: "Heute: Türkçe Rock"
+  photo_alt: Mit Alles sahnede, TIMBALES Blaustern, Stuttgart
+
+concerts:
+  heading: Sıradaki konser
+  empty_title: Izgara ısınıyor.
+  empty_text: Tarih yakında... Yeni konseri ilk Instagram'da duyuruyoruz.
+  instagram_button: Instagram'da takip et
+  buy_button: "Bilet al · Mit alles, bitte"
+  buy_loading: Bilet sayfası açılıyor...
+  door_sales_note: Kapıda da bilet satılacak.
+  door_only: Biletler kapıda.
+  past_heading: Geçmiş konserler
+
+about:
+  heading: Biz kimiz
+  bio: >
+    Mit Alles, Türkiye'den Almanya'ya taşınmış ve burada da susmayan beş kişi.
+    Grubu müziği seven insanları bir araya getirmek, bir de açıkçası eğlenmek
+    için kurduk. Sahnede çoğunlukla Türkçe rock cover'ları çalıyoruz. Siz de
+    eşlik ediyorsunuz, genelde bizden yüksek sesle. Kendi bestelerimiz de var.
+    Onlar da sıradaki konserlerde sizinle ilk kez tanışacak.
+  members:
+    - name: Murat
+      role: Vokal
+    - name: Yılmaz
+      role: Solo gitar
+    - name: Egemen
+      role: Ritim gitar
+    - name: Gökhan
+      role: Bas gitar
+    - name: Eril
+      role: Davul
+
+photos:
+  heading: Fotoğraflar
+  photo_alt: Mit Alles sahnede
+  credit: "Fotoğraflar: Esra (@framedbyesra)"
+  close: Kapat
+  previous: Önceki fotoğraf
+  next: Sonraki fotoğraf
+
+videos:
+  heading: Videolar
+  play: Videoyu oynat
+
+booking:
+  heading: Mekânlar için
+  text: >
+    Mit Alles, Stuttgart'ta yaşayan beş müzisyenden oluşan bir Türkçe rock
+    grubu. Repertuvarımız ağırlıklı olarak Türkçe rock cover'larından oluşuyor,
+    kendi şarkılarımız da yolda. 2026'da üç konser verdik, ikisi Stuttgart'taki
+    TIMBALES Blaustern'de. Konser ve etkinlik talepleri için bize e-postayla
+    ulaşabilirsiniz. Basın fotoğraflarını aşağıdan indirebilirsiniz.
+  press_download: Basın fotoğraflarını indir (ZIP)
+  press_bio_heading: Kısa biyografi
+  press_bio: >
+    Mit Alles, Stuttgart'ta yaşayan beş kişilik bir Türkçe rock grubu: Murat
+    (vokal), Yılmaz (solo gitar), Egemen (ritim gitar), Gökhan (bas gitar) ve
+    Eril (davul). Sahnede ağırlıklı olarak Türkçe rock cover'ları çalıyor,
+    kendi şarkılarını da hazırlıyor.
+  copy: Metni kopyala
+  copied: Kopyalandı
+  contact_button: E-posta gönder
+
+footer:
+  impressum: Impressum
+  datenschutz: Gizlilik (Datenschutz)
+  photo_credit: "Fotoğraflar: Esra (@framedbyesra)"
+
+legal:
+  notice: Yasal olarak bağlayıcı olan, aşağıdaki Almanca metindir.

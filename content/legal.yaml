@@ -1,0 +1,14 @@
+# Data for the Impressum and the Datenschutzerklärung (German law, §5 DDG).
+# This is public. A c/o address or an Impressum service address is fine.
+# The site will not deploy while any value still says TODO-IMPRESSUM.
+#
+# Fields:
+#   name         full name of the person responsible
+#   street       street and house number
+#   postal_city  postal code and city, for example 70173 Stuttgart
+#   email        contact e-mail
+
+name: TODO-IMPRESSUM
+street: TODO-IMPRESSUM
+postal_city: TODO-IMPRESSUM
+email: mitallesband@gmail.com

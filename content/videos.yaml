@@ -1,0 +1,14 @@
+# Videos shown in the "Videos" section, in this order.
+#
+# Fields:
+#   id     the YouTube video id or the full YouTube link (both work)
+#   title  a short title in both languages. Write it yourself; do not paste the
+#          YouTube title and never name the original artist of a cover.
+#
+# Example:
+# - id: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+#   title:
+#     tr: "Canlı, TIMBALES Blaustern"
+#     de: "Live im TIMBALES Blaustern"
+
+[]

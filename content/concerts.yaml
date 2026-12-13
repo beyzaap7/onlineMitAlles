@@ -1,0 +1,38 @@
+# Concerts. Add a new concert as a new "- date:" block. Never delete old ones:
+# past concerts move to the "past concerts" list on the site by themselves.
+#
+# Fields:
+#   date        required. Year-month-day, for example 2026-11-21
+#   time        optional. Start time in quotes, for example "20:00"
+#   title       optional. A name for the night, for example Parti Mit Alles
+#   venue       optional. Venue name, for example TIMBALES Blaustern
+#   city        optional. For example Stuttgart
+#   pretix_url  optional. The pretix shop address of the event, starting with https://
+#               With it, the site shows the ticket button.
+#   door_sales  optional. true if tickets are also sold at the door, otherwise false
+#   price_note  optional. A short price line in both languages, for example:
+#                 price_note:
+#                   tr: "Bilet 15 €, kapıda 18 €"
+#                   de: "Ticket 15 €, Abendkasse 18 €"
+#
+# Example:
+# - date: 2027-03-06
+#   time: "20:00"
+#   venue: TIMBALES Blaustern
+#   city: Stuttgart
+#   pretix_url: https://pretix.eu/mitalles/2027-03/
+#   door_sales: true
+#
+# If a value is wrong, the site is not updated and GitHub shows which line to fix.
+# The old version stays online until then.
+
+- date: 2026-07-04
+  title: Parti Mit Alles
+
+- date: 2026-09-12
+  venue: TIMBALES Blaustern
+  city: Stuttgart
+
+- date: 2026-11-21
+  venue: TIMBALES Blaustern
+  city: Stuttgart
