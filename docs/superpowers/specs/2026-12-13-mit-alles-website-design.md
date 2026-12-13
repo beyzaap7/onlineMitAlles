@@ -53,8 +53,8 @@ The band must be able to update the site without a developer: the user will usua
   - Venue of past concerts: TIMBALES Blaustern, Stuttgart.
 - Links: Instagram https://www.instagram.com/mitallesband/, YouTube https://www.youtube.com/@mitallesband, TikTok https://www.tiktok.com/@mitallesband. Booking e-mail: mitallesband@gmail.com.
 - Members: Murat (vocals), Yılmaz (lead guitar), Egemen (rhythm guitar), Gökhan (bass), Eril (drums).
-- Photos were taken by Esra (Instagram @framedbyesra). Credit her on the site (gallery caption and footer) and in the press zip (`CREDITS.txt`). The band confirms with her that venues may reuse the press photos with credit.
-- GitHub account: `beyzaap7`. Repository: `beyzaap7/mitalles-website`. Commits use the GitHub noreply address.
+- Photos were taken by Esra (Instagram @framedbyesra). Credit her on the site (gallery caption and footer) and in the press zip (`CREDITS.txt`). Confirmed on 2026-12-13: venues may reuse the press photos with credit, and Esra wants to be credited visibly.
+- GitHub account: `beyzaap7`. Repository: `beyzaap7/onlineMitAlles`. Commits use the GitHub noreply address.
 - Impressum name and address: not decided yet. Build with clearly marked placeholders; the site cannot go public until real data is filled in. The Impressum is publicly visible, so the band may use a c/o or Impressum service address instead of a home address.
 - pretix: no account yet. The band creates it later; build against a placeholder event URL and test with a pretix test-mode event before the first real sale.
 - Next concert date: unknown.

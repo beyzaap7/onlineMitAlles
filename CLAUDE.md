@@ -1,6 +1,6 @@
 # Mit Alles website
 
-Single-page band site for Mit Alles (Turkish rock band, Stuttgart). Astro static site, TR at `/` and DE at `/de/`, deployed to GitHub Pages from `beyzaap7/mitalles-website`. Ticket sales through an embedded pretix widget.
+Single-page band site for Mit Alles (Turkish rock band, Stuttgart). Astro static site, TR at `/` and DE at `/de/`, deployed to GitHub Pages from `beyzaap7/onlineMitAlles`. Ticket sales through an embedded pretix widget.
 
 **Source of truth:** `docs/superpowers/specs/2026-12-13-mit-alles-website-design.md`. Read it before planning or building. Plans go to `docs/superpowers/plans/`.
 
