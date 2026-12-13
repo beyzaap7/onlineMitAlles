@@ -14,7 +14,7 @@
     "test": "vitest run",
     "check:forbidden": "python -I scripts/check_forbidden.py",
     "check:dist": "node scripts/check-dist.mjs dist",
-    "check:launch": "node scripts/check-impressum.mjs"
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.1",

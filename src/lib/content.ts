@@ -106,6 +106,27 @@ export const StringsSchema = z.strictObject({
     next: text,
   }),
   videos: z.strictObject({ heading: text, play: text }),
+  contact: z.strictObject({
+    open_button: text,
+    concert_link: text,
+    menu_row: text,
+    heading: text,
+    subject_label: text,
+    subjects: z.strictObject({ concert: text, booking: text, event: text, other: text }),
+    name_label: text,
+    email_label: text,
+    message_label: text,
+    send: text,
+    sending: text,
+    success_title: text,
+    success_text: text,
+    error_text: text.refine((t) => t.includes('mitallesband@gmail.com'), {
+      error: 'must contain mitallesband@gmail.com so people can still reach the band',
+    }),
+    privacy_note: text,
+    close: text,
+    page_title: text,
+  }),
   footer: z.strictObject({ impressum: text, datenschutz: text, photo_credit: text }),
   legal: z.strictObject({ notice: text.optional() }),
 });
@@ -156,6 +177,22 @@ function loadYaml<T>(file: string, schema: z.ZodType<T>): T {
     throw new ContentError(lines.join('\n'));
   }
   return result.data;
+}
+
+const ENDPOINT_HINT = 'the Formspree form address, for example https://formspree.io/f/abcd1234';
+export const FORM_PLACEHOLDER = 'TODO-FORMSPREE';
+
+export const ContactSettingsSchema = z.strictObject({
+  form_endpoint: z
+    .string({ error: ENDPOINT_HINT })
+    .refine((v) => v === FORM_PLACEHOLDER || /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(v), {
+      error: ENDPOINT_HINT,
+    }),
+});
+export type ContactSettings = z.infer<typeof ContactSettingsSchema>;
+
+export function loadContact(file = 'content/contact.yaml'): ContactSettings {
+  return loadYaml(file, ContactSettingsSchema);
 }
 
 export function loadConcerts(file = 'content/concerts.yaml'): Concert[] {

@@ -63,6 +63,29 @@ videos:
   heading: Videos
   play: Video abspielen
 
+contact:
+  open_button: Kontakt aufnehmen
+  concert_link: Fragen zum Konzert oder zu Tickets? Schreib uns
+  menu_row: Schreib uns
+  heading: Schreib uns
+  subject_label: Thema
+  subjects:
+    concert: Konzert / Tickets
+    booking: Location / Booking
+    event: Veranstaltung / Organisation
+    other: Sonstiges
+  name_label: Dein Name
+  email_label: Deine E-Mail-Adresse
+  message_label: Deine Nachricht
+  send: Senden
+  sending: Wird gesendet...
+  success_title: Deine Nachricht ist angekommen.
+  success_text: Wir melden uns per E-Mail bei dir.
+  error_text: "Die Nachricht konnte nicht gesendet werden. Versuch es noch einmal oder schreib direkt an mitallesband@gmail.com."
+  privacy_note: "Wenn du auf Senden drückst, wird deine Nachricht über Formspree an uns weitergeleitet. Mehr dazu im Datenschutz."
+  close: Schließen
+  page_title: Kontakt
+
 footer:
   impressum: Impressum
   datenschutz: Datenschutz

@@ -1,0 +1,11 @@
+# The contact form. Messages are sent through Formspree (formspree.io), which
+# forwards them to mitallesband@gmail.com. Nothing is sent before a visitor
+# presses the send button.
+#
+# Field:
+#   form_endpoint  the address of the form in the Formspree account
+#                  (Formspree: open the form, "Integration", copy the address).
+#                  Example: https://formspree.io/f/abcd1234
+#                  While it says TODO-FORMSPREE the site will not deploy.
+
+form_endpoint: https://formspree.io/f/xzegrgjr

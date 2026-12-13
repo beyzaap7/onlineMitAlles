@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ContentError,
   loadConcerts,
+  loadContact,
   loadLegal,
   loadStrings,
   loadVideos,
@@ -34,6 +35,9 @@ describe('real content files', () => {
     expect(loadStrings('tr').about.members).toHaveLength(5);
     expect(loadStrings('de').about.members).toHaveLength(5);
     expect(loadLegal().email).toBe('mitallesband@gmail.com');
+    expect(loadContact().form_endpoint).toMatch(/^https:\/\/formspree\.io\/f\//);
+    expect(Object.keys(loadStrings('tr').contact.subjects)).toHaveLength(4);
+    expect(Object.keys(loadStrings('de').contact.subjects)).toHaveLength(4);
   });
 
   it('contain no em dashes or spaced en dashes', () => {
@@ -107,5 +111,27 @@ describe('strings validation', () => {
     const tr = readFileSync('content/site.tr.yaml', 'utf8').replace(/\r\n/g, '\n').replace(/^meta:\n(  .*\n)+/m, '');
     writeFileSync(join(dir, 'site.tr.yaml'), tr, 'utf8');
     expect(() => loadStrings('tr', dir)).toThrow(/site\.tr\.yaml: meta/);
+  });
+});
+
+describe('contact settings validation', () => {
+  it('rejects a form address without https', () => {
+    try {
+      loadContact(tmpYaml('contact.yaml', 'form_endpoint: formspree.io/f/abc\n'));
+      throw new Error('expected a ContentError');
+    } catch (e) {
+      expect(e).toBeInstanceOf(ContentError);
+      const msg = (e as Error).message;
+      expect(msg).toContain('contact.yaml');
+      expect(msg).toContain('form_endpoint');
+      expect(msg).toContain('https://formspree.io/f/');
+    }
+  });
+
+  it('accepts a Formspree address and the placeholder', () => {
+    expect(loadContact(tmpYaml('contact.yaml', 'form_endpoint: https://formspree.io/f/xyzab12\n')).form_endpoint).toBe(
+      'https://formspree.io/f/xyzab12',
+    );
+    expect(loadContact(tmpYaml('contact.yaml', 'form_endpoint: TODO-FORMSPREE\n')).form_endpoint).toBe('TODO-FORMSPREE');
   });
 });

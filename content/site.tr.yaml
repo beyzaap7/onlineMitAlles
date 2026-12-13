@@ -62,6 +62,29 @@ videos:
   heading: Videolar
   play: Videoyu oynat
 
+contact:
+  open_button: Bizimle iletişime geçin
+  concert_link: Konser ya da biletle ilgili sorun mu var? Bize yaz
+  menu_row: Bize yazın
+  heading: Bize yazın
+  subject_label: Konu
+  subjects:
+    concert: Konser / bilet sorusu
+    booking: Mekân / booking
+    event: Etkinlik / organizasyon
+    other: Diğer
+  name_label: Adın
+  email_label: E-posta adresin
+  message_label: Mesajın
+  send: Gönder
+  sending: Gönderiliyor...
+  success_title: Mesajın bize ulaştı.
+  success_text: Sana e-postayla döneceğiz.
+  error_text: "Mesaj gönderilemedi. Tekrar dene ya da doğrudan mitallesband@gmail.com adresine yaz."
+  privacy_note: "Gönder'e bastığında mesajın Formspree üzerinden bize iletilir. Ayrıntılar Gizlilik sayfasında."
+  close: Kapat
+  page_title: İletişim
+
 footer:
   impressum: Impressum
   datenschutz: Gizlilik (Datenschutz)

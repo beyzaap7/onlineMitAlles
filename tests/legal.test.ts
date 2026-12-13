@@ -1,16 +1,19 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { findPlaceholders } from '../scripts/check-impressum.mjs';
-import { loadLegal } from '../src/lib/content';
+import { findLaunchBlockers } from '../scripts/check-launch.mjs';
+import { loadContact, loadLegal } from '../src/lib/content';
 
-describe('findPlaceholders', () => {
-  it('lists the fields that still hold the placeholder', () => {
-    expect(findPlaceholders(loadLegal())).toEqual(['name', 'street', 'postal_city']);
+describe('findLaunchBlockers', () => {
+  it('lists the Impressum fields that still hold the placeholder', () => {
+    expect(findLaunchBlockers(loadLegal(), loadContact())).toEqual(['legal.name', 'legal.street', 'legal.postal_city']);
   });
-  it('is empty once the data is filled in', () => {
-    expect(
-      findPlaceholders({ name: 'A B', street: 'Str. 1', postal_city: '70173 Stuttgart', email: 'x@y.de' }),
-    ).toEqual([]);
+  it('flags a contact form address that is still the placeholder', () => {
+    const legal = { name: 'A B', street: 'Str. 1', postal_city: '70173 Stuttgart', email: 'x@y.de' };
+    expect(findLaunchBlockers(legal, { form_endpoint: 'TODO-FORMSPREE' })).toEqual(['contact.form_endpoint']);
+  });
+  it('is empty once everything is filled in', () => {
+    const legal = { name: 'A B', street: 'Str. 1', postal_city: '70173 Stuttgart', email: 'x@y.de' };
+    expect(findLaunchBlockers(legal, { form_endpoint: 'https://formspree.io/f/xzegrgjr' })).toEqual([]);
   });
 });
 
